@@ -14,6 +14,8 @@ import type { ElementConfig } from "@/elementsData/types";
 import { useAppStore } from "@/store/appStore";
 import { useLongPress } from "@/hooks/useLongPress";
 import { SearchIcon } from "@/assets/icons/SearchIcon";
+import { useLocale, useTranslations } from "next-intl";
+import { getElementDisplayName } from "@/lib/elementLocale";
 
 export interface SelectOption {
   value: string;
@@ -31,8 +33,15 @@ export const ElementSelect = ({
   selectedElementName,
   setSelectedElement,
 }: ElementSelectProps) => {
+  const locale = useLocale();
+  const t = useTranslations("ElementSelect");
   const { setParticleControlInputFocus } = useAppStore();
   const [searchTerm, setSearchTerm] = useState("");
+
+  const labelFor = useCallback(
+    (enName: string) => getElementDisplayName(enName, locale),
+    [locale]
+  );
 
   const [isOpen, setIsOpen] = useState(false);
   const selectRef = useRef<HTMLDivElement>(null);
@@ -64,8 +73,12 @@ export const ElementSelect = ({
   const nextElementPressProps = useLongPress(handleNextElement);
 
   const elementOptions: SelectOption[] = useMemo(
-    () => elements.map((el) => ({ value: el.name, label: el.name })),
-    [elements]
+    () =>
+      elements.map((el) => ({
+        value: el.name,
+        label: labelFor(el.name),
+      })),
+    [elements, labelFor]
   );
 
   const selectedOption = useMemo(
@@ -78,29 +91,53 @@ export const ElementSelect = ({
       return elementOptions;
     }
     const lowercasedFilter = searchTerm.toLowerCase().trim();
+    const rawTrim = searchTerm.trim();
     return elements
-      .filter(
-        (el) =>
+      .filter((el) => {
+        if (
           el.name.toLowerCase().includes(lowercasedFilter) ||
           el.symbol.toLowerCase().includes(lowercasedFilter)
-      )
-      .map((el) => ({ value: el.name, label: el.name }));
-  }, [elementOptions, elements, searchTerm]);
+        ) {
+          return true;
+        }
+        if (locale === "ar" && labelFor(el.name).includes(rawTrim)) {
+          return true;
+        }
+        return false;
+      })
+      .map((el) => ({ value: el.name, label: labelFor(el.name) }));
+  }, [elementOptions, elements, searchTerm, locale, labelFor]);
 
   useEffect(() => {
     const lowercasedFilter = searchTerm.toLowerCase().trim();
-    if (!lowercasedFilter) return;
+    const rawTrim = searchTerm.trim();
+    if (!lowercasedFilter && !rawTrim) return;
 
-    const filtered = elements.filter(
-      (el) =>
-        el.name.toLowerCase().includes(lowercasedFilter) ||
-        el.symbol.toLowerCase().includes(lowercasedFilter)
-    );
+    const filtered = elements.filter((el) => {
+      if (
+        lowercasedFilter &&
+        (el.name.toLowerCase().includes(lowercasedFilter) ||
+          el.symbol.toLowerCase().includes(lowercasedFilter))
+      ) {
+        return true;
+      }
+      if (locale === "ar" && rawTrim && labelFor(el.name).includes(rawTrim)) {
+        return true;
+      }
+      return false;
+    });
 
     if (filtered.length > 0 && selectedElementName !== filtered[0].name) {
       setSelectedElement(filtered[0].name);
     }
-  }, [searchTerm, elements, setSelectedElement, selectedElementName]);
+  }, [
+    searchTerm,
+    elements,
+    setSelectedElement,
+    selectedElementName,
+    locale,
+    labelFor,
+  ]);
 
   useEffect(() => {
     if (isOpen && selectRef.current) {
@@ -220,7 +257,7 @@ export const ElementSelect = ({
 
   return (
     <div className={styles.controlGroup}>
-      <label>Element:</label>
+      <label>{t("label")}</label>
       <div className={styles.selectContainer} ref={selectRef}>
         <div
           className={`${styles.selectDisplay} ${isOpen ? styles.isOpen : ""}`}
@@ -252,7 +289,7 @@ export const ElementSelect = ({
                 <SearchIcon />
                 <input
                   type="text"
-                  placeholder="Search..."
+                  placeholder={t("searchPlaceholder")}
                   className={styles.searchInput}
                   value={searchTerm}
                   onChange={handleSearchChange}
@@ -284,14 +321,14 @@ export const ElementSelect = ({
         <button
           {...previousElementPressProps}
           className={styles.elementNavButton}
-          title="Previous element"
+          title={t("prevTitle")}
         >
           ▼
         </button>
         <button
           {...nextElementPressProps}
           className={styles.elementNavButton}
-          title="Next element"
+          title={t("nextTitle")}
         >
           ▲
         </button>

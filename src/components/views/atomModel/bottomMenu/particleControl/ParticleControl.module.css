@@ -29,6 +29,7 @@
 .inputWrapper {
   display: flex;
   align-items: center;
+  direction: ltr;
 }
 
 .particleInput {
@@ -37,8 +38,8 @@
   text-align: center;
   background-color: rgb(255, 255, 255, 0.02);
   border: 1px solid rgba(148, 163, 184, 0.2);
-  border-left: none;
-  border-right: none;
+  border-inline-start: none;
+  border-inline-end: none;
   color: white;
   font-size: 0.8em;
   font-weight: 600;
@@ -91,9 +92,11 @@
 }
 
 .particleButton:first-of-type {
-  border-radius: 7px 0 0 7px;
+  border-start-start-radius: 7px;
+  border-end-start-radius: 7px;
 }
 
 .particleButton:last-of-type {
-  border-radius: 0 7px 7px 0;
+  border-start-end-radius: 7px;
+  border-end-end-radius: 7px;
 }

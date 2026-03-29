@@ -1,7 +1,7 @@
 .bottomMenu {
   position: absolute;
   bottom: 2rem;
-  left: 50%;
+  inset-inline-start: 50%;
   transform: translateX(-50%);
   z-index: 2;
   display: flex;
@@ -145,7 +145,7 @@
 .elementDisplay {
   position: absolute;
   top: 0;
-  right: 0;
+  inset-inline-end: 0;
   width: 100%;
   height: 100%;
   padding: 1rem;
@@ -215,8 +215,8 @@
 .chargeIndicator {
   position: absolute;
   top: 0;
-  left: 100%;
-  margin-left: 0.15em;
+  inset-inline-start: 100%;
+  margin-inline-start: 0.15em;
   font-size: 1.25rem;
   font-weight: 600;
   color: #a5f3fc;
@@ -331,4 +331,12 @@
   .rightPanel input[type="range"] {
     width: 160px;
   }
+}
+
+:global(html[dir="rtl"]) .rightPanel input[type="range"]::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to left,
+    var(--fill-bg) var(--slider-fill-percentage),
+    var(--track-bg) var(--slider-fill-percentage)
+  );
 }

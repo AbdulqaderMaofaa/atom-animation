@@ -5,6 +5,12 @@ import { createPortal } from "react-dom";
 import styles from "./ElementModalMobile.module.css";
 import { ExtendedElementConfig } from "@/store/appStore";
 import { formatValueWithUnit, formatIonCharge } from "@/utils/elementUtils";
+import { useLocale, useTranslations } from "next-intl";
+import {
+  getElementDisplayName,
+  getLocalizedStandardElementCopy,
+  formatStateAtStp,
+} from "@/lib/elementLocale";
 
 interface ElementModalMobileProps {
   element: ExtendedElementConfig;
@@ -15,6 +21,9 @@ export const ElementModalMobile = ({
   element,
   onClose,
 }: ElementModalMobileProps) => {
+  const locale = useLocale();
+  const t = useTranslations("ElementModal");
+  const dn = (name: string) => getElementDisplayName(name, locale);
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
@@ -32,25 +41,36 @@ export const ElementModalMobile = ({
         element.electrons > 0 &&
         element.protons === 0
       )
-        return "Non-Atomic Matter";
+        return t("title.nonAtomicMatter");
       if (element.neutrons > 0 && element.electrons === 0)
-        return "Free Neutron(s)";
+        return t("title.freeNeutrons");
       if (element.electrons > 0 && element.neutrons === 0)
-        return "Free Electron(s)";
+        return t("title.freeElectrons");
       if (
         element.electrons === 0 &&
         element.neutrons === 0 &&
         element.protons === 0
       )
-        return "Empty Space";
+        return t("title.emptySpace");
     }
-    if (element.protons > 118) return `Custom particle`;
+    if (element.protons > 118) return t("title.customParticle");
     if (element.isIsotope && element.charge !== 0)
-      return `Ion Isotope: ${element.name}-${Math.round(element.atomicWeight)}`;
+      return t("title.ionIsotope", {
+        name: dn(element.name),
+        mass: Math.round(element.atomicWeight),
+      });
     if (element.isIsotope)
-      return `Isotope: ${element.name}-${Math.round(element.atomicWeight)}`;
-    if (element.charge !== 0) return `Ion: ${element.name}`;
-    return element.title;
+      return t("title.isotope", {
+        name: dn(element.name),
+        mass: Math.round(element.atomicWeight),
+      });
+    if (element.charge !== 0) return t("title.ion", { name: dn(element.name) });
+    return getLocalizedStandardElementCopy(
+      element.name,
+      locale,
+      element.title,
+      element.description
+    ).title;
   };
 
   const getDescription = () => {
@@ -60,11 +80,11 @@ export const ElementModalMobile = ({
         element.electrons > 0 &&
         element.protons === 0
       )
-        return "Although this visualization shows an electron orbiting a neutron, in reality, such a stable system cannot be formed without the attractive force of a proton. This configuration does not represent an atom, but rather a transient cloud of coexisting particles, a state that might exist for a fleeting moment in extreme environments like the heart of a neutron star.";
+        return t("desc.nonAtomicVisualization");
       if (element.neutrons > 0 && element.electrons === 0)
-        return "This represents one or more free neutrons. A single neutron is a subatomic particle that decays outside of a nucleus, while a theoretical cluster of neutrons, known as a neutronium, is only stable under the immense gravity of a neutron star.";
+        return t("desc.freeNeutrons");
       if (element.electrons > 0 && element.neutrons === 0)
-        return "This represents one or more free electrons. Without a positively charged nucleus to form an atom, these fundamental particles exist as a cloud of negative charge or a beam.";
+        return t("desc.freeElectrons");
     }
 
     if (
@@ -72,46 +92,52 @@ export const ElementModalMobile = ({
       element.neutrons === 0 &&
       element.electrons === 0
     ) {
-      return "This represents a classical vacuum, a space devoid of any real particles. In quantum physics, however, the vacuum is a dynamic place, constantly fizzing with 'virtual' particle-antiparticle pairs that pop into and out of existence in an instant.";
+      return t("desc.emptySpace");
     }
 
     if (element.neutrons > 0 && element.electrons > 0 && element.protons === 0)
-      return "Non-Atomic Matter";
+      return t("desc.nonAtomicMatterShort");
 
     if (element.protons > 173) {
-      return `This represents a particle beyond the theoretical limit of the periodic table (Z ≈ 173). According to physics, an atom with such an extreme nuclear charge would be fundamentally unstable, as its electric field would be strong enough to pull electron-positron pairs from the vacuum, making a stable electron structure impossible. You're probing the absolute limits of matter.`;
+      return t("desc.beyond173");
     }
 
     if (element.protons > 118) {
-      return `This is a hypothetical element beyond the currently known periodic table. Scientists are attempting to synthesize elements in this region, searching for a theoretical 'Island of Stability'. Even if found, they are expected to be exceptionally radioactive with extremely short half-lives.`;
+      return t("desc.beyond118");
     }
 
     if (element.neutrons === 0 && element.protons > 1) {
-      return `This nucleus, containing only protons and no neutrons, is exceptionally unstable. The lack of stabilizing neutrons means the intense electrostatic repulsion between protons causes it to fly apart almost instantaneously. For Z=2, this is known as a diproton.`;
+      return t("desc.noNeutronsNucleus");
     }
 
     if (element.isIsotope && element.charge !== 0 && element.protons > 0) {
-      const electronChange = element.charge > 0 ? "lost" : "gained";
-      return `This is an ion of the isotope ${element.name}-${Math.round(
-        element.atomicWeight
-      )}. This charged isotope has ${electronChange} electrons, altering its chemical reactivity and bonding behavior compared to the neutral atom.`;
+      const key =
+        element.charge > 0 ? "desc.ionIsotopeLost" : "desc.ionIsotopeGained";
+      return t(key, {
+        name: dn(element.name),
+        mass: Math.round(element.atomicWeight),
+      });
     }
 
     if (element.isIsotope && element.protons > 0) {
-      return `This is an isotope of ${
-        element.name
-      } with a mass number of ${Math.round(
-        element.atomicWeight
-      )}. It contains the standard ${element.protons} protons, but has ${
-        element.neutrons
-      } neutrons.`;
+      return t("desc.neutralIsotope", {
+        name: dn(element.name),
+        mass: Math.round(element.atomicWeight),
+        protons: element.protons,
+        neutrons: element.neutrons,
+      });
     }
 
     if (element.charge !== 0 && element.protons > 0) {
-      return `This is an ion of ${element.name}. An ion is an atom that has a net electrical charge because its number of electrons does not equal its number of protons.`;
+      return t("desc.ion", { name: dn(element.name) });
     }
 
-    return element.description;
+    return getLocalizedStandardElementCopy(
+      element.name,
+      locale,
+      element.title,
+      element.description
+    ).description;
   };
 
   const meltingPointK = element.phaseTransitions.find(
@@ -145,9 +171,20 @@ export const ElementModalMobile = ({
   let subtitleText: string | null;
 
   if (isDefaultElement) {
-    const parts = element.title.split(" - ");
-    mainTitle = parts[0];
-    subtitleText = parts.length > 1 ? parts.slice(1).join(" - ") : null;
+    if (locale === "ar") {
+      const localizedStandard = getLocalizedStandardElementCopy(
+        element.name,
+        locale,
+        element.title,
+        element.description
+      );
+      mainTitle = localizedStandard.title;
+      subtitleText = null;
+    } else {
+      const parts = element.title.split(" - ");
+      mainTitle = parts[0];
+      subtitleText = parts.length > 1 ? parts.slice(1).join(" - ") : null;
+    }
   } else {
     mainTitle = getTitle();
     subtitleText = null;
@@ -176,11 +213,14 @@ export const ElementModalMobile = ({
             element.protons > 0 &&
             element.protons <= 118 && (
               <div className={styles.ionInfo}>
-                <span className={styles.label}>ION CHARGE</span>
+                <span className={styles.label}>{t("ionCharge")}</span>
                 <span className={styles.value}>
                   {formatIonCharge(element.charge)}
                   <span className={styles.detailValue}>
-                    ({element.protons} Protons, {element.electrons} Electrons)
+                    {t("protonsElectrons", {
+                      protons: element.protons,
+                      electrons: element.electrons,
+                    })}
                   </span>
                 </span>
               </div>
@@ -190,9 +230,11 @@ export const ElementModalMobile = ({
             element.protons > 0 && (
               <div className={styles.stabilityInfo}>
                 <div>
-                  <span className={styles.label}>CORE STABILITY</span>
+                  <span className={styles.label}>{t("coreStability")}</span>
                   <span className={`${styles.value} ${stabilityClass}`}>
-                    {element.stabilityInfo.label}
+                    {element.stabilityInfo.type === "stable"
+                      ? t("stabilityStable")
+                      : t("stabilityUnstable")}
                   </span>
                 </div>
                 {showStabilityIcon && (
@@ -201,7 +243,7 @@ export const ElementModalMobile = ({
                     target="_blank"
                     rel="noopener noreferrer"
                     className={styles.stabilityIconLink}
-                    title="Learn more about the Island of Stability"
+                    title={t("stabilityIslandTitle")}
                     onClick={(e) => e.stopPropagation()}
                   >
                     🏝️
@@ -213,13 +255,15 @@ export const ElementModalMobile = ({
             element.name !== "Unknown" &&
             element.charge === 0 && (
               <div className={styles.isotopeInfo}>
-                <span className={styles.label}>MOST COMMON ISOTOPE</span>
+                <span className={styles.label}>{t("mostCommonIsotope")}</span>
                 <span className={styles.value}>
-                  {`${element.name}-${
+                  {`${dn(element.name)}-${
                     element.protons + element.defaultNeutrons
                   }`}
                   <span className={styles.detailValue}>
-                    ({element.defaultNeutrons} Neutrons)
+                    {t("neutronsDetail", {
+                      neutrons: element.defaultNeutrons,
+                    })}
                   </span>
                 </span>
               </div>
@@ -229,43 +273,45 @@ export const ElementModalMobile = ({
               <div className={styles.divider}></div>
               <div className={styles.propertiesGrid}>
                 <div className={styles.property}>
-                  <span className={styles.label}>ATOMIC NO.</span>
+                  <span className={styles.label}>{t("atomicNo")}</span>
                   <span className={styles.value}>{element.protons}</span>
                 </div>
                 <div className={styles.property}>
-                  <span className={styles.label}>ATOMIC MASS</span>
+                  <span className={styles.label}>{t("atomicMass")}</span>
                   <span className={styles.value}>
                     {formatValueWithUnit(element.atomicWeight, "u")}
                   </span>
                 </div>
                 <div className={styles.property}>
-                  <span className={styles.label}>GROUP</span>
+                  <span className={styles.label}>{t("group")}</span>
                   <span className={styles.value}>
-                    {element.group > 0 ? element.group : "N/A"}
+                    {element.group > 0 ? element.group : t("notApplicable")}
                   </span>
                 </div>
                 <div className={styles.property}>
-                  <span className={styles.label}>PERIOD</span>
+                  <span className={styles.label}>{t("period")}</span>
                   <span className={styles.value}>{element.period}</span>
                 </div>
                 <div className={styles.property}>
-                  <span className={styles.label}>E. CONFIGURATION</span>
+                  <span className={styles.label}>{t("eConfiguration")}</span>
                   <span className={styles.value}>
                     {element.electronConfiguration}
                   </span>
                 </div>
                 <div className={styles.property}>
-                  <span className={styles.label}>STATE (STP)</span>
-                  <span className={styles.value}>{element.stateAtSTP}</span>
+                  <span className={styles.label}>{t("stateStp")}</span>
+                  <span className={styles.value}>
+                    {formatStateAtStp(element.stateAtSTP, (key) => t(key))}
+                  </span>
                 </div>
                 <div className={styles.property}>
-                  <span className={styles.label}>MELTING PT.</span>
+                  <span className={styles.label}>{t("meltingPt")}</span>
                   <span className={styles.value}>
                     {formatValueWithUnit(meltingPointK, "K")}
                   </span>
                 </div>
                 <div className={styles.property}>
-                  <span className={styles.label}>BOILING PT.</span>
+                  <span className={styles.label}>{t("boilingPt")}</span>
                   <span className={styles.value}>
                     {formatValueWithUnit(boilingPointK, "K")}
                   </span>

@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useRef, useEffect } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { getElementDisplayName } from "@/lib/elementLocale";
 import styles from "./BottomMenu.module.css";
 import { ParticleControl } from "./particleControl/ParticleControl";
 import { ShakeIcon } from "@/assets/icons/ShakeIcon";
@@ -21,6 +23,9 @@ const formatCharge = (charge: number): string => {
 };
 
 export const BottomMenu = () => {
+  const locale = useLocale();
+  const t = useTranslations("BottomMenu");
+  const tParticles = useTranslations("ParticleNames");
   const {
     bottomMenuSliderValue,
     setBottomMenuSliderValue,
@@ -93,7 +98,9 @@ export const BottomMenu = () => {
               </sup>
             )}
           </div>
-          <div className={styles.elementName}>{element.name}</div>
+          <div className={styles.elementName}>
+            {getElementDisplayName(element.name, locale)}
+          </div>
           <div className={styles.atomicWeight}>{element.atomicWeight}</div>
         </div>
       </div> 
@@ -119,16 +126,16 @@ export const BottomMenu = () => {
               <button
                 className={styles.actionButton}
                 onClick={triggerAtomModelShake}
-                title="Shake Atom"
-                aria-label="Shake Atom"
+                title={t("shakeTitle")}
+                aria-label={t("shakeAria")}
               >
                 <ShakeIcon />
               </button>
               <button
                 className={styles.actionButton}
                 onClick={handleRefreshClick}
-                title="Reset View"
-                aria-label="Reset View"
+                title={t("resetTitle")}
+                aria-label={t("resetAria")}
               >
                 <RefreshIcon size={18} />
               </button>
@@ -137,7 +144,7 @@ export const BottomMenu = () => {
         </div>
         <div className={styles.legend}>
           <ParticleControl
-            name="Protons"
+            name={tParticles("protons")}
             count={bottomMenuProtons}
             color={CONFIG.protonColor}
             max={PARTICLE_LIMIT}
@@ -146,7 +153,7 @@ export const BottomMenu = () => {
             }
           />
           <ParticleControl
-            name="Neutrons"
+            name={tParticles("neutrons")}
             count={bottomMenuNeutrons}
             color={CONFIG.neutronColor}
             max={PARTICLE_LIMIT}
@@ -155,7 +162,7 @@ export const BottomMenu = () => {
             }
           />
           <ParticleControl
-            name="Electrons"
+            name={tParticles("electrons")}
             count={bottomMenuElectrons}
             color={CONFIG.electronColor}
             max={PARTICLE_LIMIT}

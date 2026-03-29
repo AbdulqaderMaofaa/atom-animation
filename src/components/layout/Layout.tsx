@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState, useRef } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname } from "@/i18n/navigation";
 import styles from "./Layout.module.css";
 import {
   DndContext,
@@ -18,6 +18,7 @@ import { BottomMenu } from "@/components/views/atomModel/bottomMenu/BottomMenu";
 import { ElementModalSimple } from "@/components/views/atomModel/elementModalSimple/ElementModalSimple";
 import { ElementModalMobile } from "../views/atomModel/elementModalMobile/ElementModalMobile";
 import { GitHubLink } from "./GithubLink/GithubLink";
+import { LocaleToggle } from "./LocaleToggle/LocaleToggle";
 import { TopBarMobile } from "./TopBarMobile/TopBarMobile";
 
 const useIsMobile = () => {
@@ -104,6 +105,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
           document.body
         )}
       <div ref={githubLinkRef}>
+        <LocaleToggle />
         <GitHubLink />
       </div>
 

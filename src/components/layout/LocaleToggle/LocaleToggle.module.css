@@ -1,0 +1,41 @@
+.wrap {
+  position: fixed;
+  top: 1rem;
+  inset-inline-end: 5rem;
+  z-index: 102;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(248, 250, 252, 0.75);
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.65;
+  transition: opacity 0.15s ease;
+}
+
+.link:hover {
+  opacity: 1;
+}
+
+.active {
+  color: #3bc3e2;
+  text-decoration: none;
+  opacity: 1;
+}
+
+.sep {
+  opacity: 0.35;
+  user-select: none;
+}
+
+@media (max-width: 1279px) {
+  .wrap {
+    top: 0.65rem;
+    inset-inline-end: 4.25rem;
+  }
+}

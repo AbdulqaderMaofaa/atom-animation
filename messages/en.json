@@ -1,0 +1,88 @@
+{
+  "Metadata": {
+    "title": "Atom animation",
+    "description": "Interactive atom animation made in ThreeJS"
+  },
+  "GithubLink": {
+    "ariaLabel": "View source on GitHub",
+    "title": "View source on GitHub"
+  },
+  "BottomMenu": {
+    "speed": "Speed:",
+    "shakeTitle": "Shake Atom",
+    "shakeAria": "Shake Atom",
+    "resetTitle": "Reset View",
+    "resetAria": "Reset View"
+  },
+  "BottomMenuMobile": {
+    "speed": "Speed:",
+    "shakeTitle": "Shake Atom",
+    "shakeAria": "Shake Atom",
+    "resetTitle": "Reset View",
+    "resetAria": "Reset View",
+    "expandMenu": "Expand menu",
+    "collapseMenu": "Collapse menu"
+  },
+  "ElementSelect": {
+    "label": "Element:",
+    "searchPlaceholder": "Search...",
+    "noResults": "No results",
+    "prevTitle": "Previous element",
+    "nextTitle": "Next element"
+  },
+  "ParticleNames": {
+    "protons": "Protons",
+    "neutrons": "Neutrons",
+    "electrons": "Electrons"
+  },
+  "RefreshButton": {
+    "ariaLabel": "Refresh view",
+    "title": "Reset view"
+  },
+  "ElementModal": {
+    "title": {
+      "nonAtomicMatter": "Non-Atomic Matter",
+      "freeNeutrons": "Free Neutron(s)",
+      "freeElectrons": "Free Electron(s)",
+      "emptySpace": "Empty Space",
+      "customParticle": "Custom particle",
+      "ionIsotope": "Ion Isotope: {name}-{mass}",
+      "isotope": "Isotope: {name}-{mass}",
+      "ion": "Ion: {name}"
+    },
+    "desc": {
+      "nonAtomicVisualization": "Although this visualization shows an electron orbiting a neutron, in reality, such a stable system cannot be formed without the attractive force of a proton. This configuration does not represent an atom, but rather a transient cloud of coexisting particles, a state that might exist for a fleeting moment in extreme environments like the heart of a neutron star.",
+      "freeNeutrons": "This represents one or more free neutrons. A single neutron is a subatomic particle that decays outside of a nucleus, while a theoretical cluster of neutrons, known as a neutronium, is only stable under the immense gravity of a neutron star.",
+      "freeElectrons": "This represents one or more free electrons. Without a positively charged nucleus to form an atom, these fundamental particles exist as a cloud of negative charge or a beam.",
+      "emptySpace": "This represents a classical vacuum, a space devoid of any real particles. In quantum physics, however, the vacuum is a dynamic place, constantly fizzing with 'virtual' particle-antiparticle pairs that pop into and out of existence in an instant.",
+      "nonAtomicMatterShort": "Non-Atomic Matter",
+      "beyond173": "This represents a particle beyond the theoretical limit of the periodic table (Z ≈ 173). According to physics, an atom with such an extreme nuclear charge would be fundamentally unstable, as its electric field would be strong enough to pull electron-positron pairs from the vacuum, making a stable electron structure impossible. You're probing the absolute limits of matter.",
+      "beyond118": "This is a hypothetical element beyond the currently known periodic table. Scientists are attempting to synthesize elements in this region, searching for a theoretical 'Island of Stability'. Even if found, they are expected to be exceptionally radioactive with extremely short half-lives.",
+      "noNeutronsNucleus": "This nucleus, containing only protons and no neutrons, is exceptionally unstable. The lack of stabilizing neutrons means the intense electrostatic repulsion between protons causes it to fly apart almost instantaneously. For Z=2, this is known as a diproton.",
+      "ionIsotopeLost": "This is an ion of the isotope {name}-{mass}. This charged isotope has lost electrons, altering its chemical reactivity and bonding behavior compared to the neutral atom.",
+      "ionIsotopeGained": "This is an ion of the isotope {name}-{mass}. This charged isotope has gained electrons, altering its chemical reactivity and bonding behavior compared to the neutral atom.",
+      "neutralIsotope": "This is an isotope of {name} with a mass number of {mass}. It contains the standard {protons} protons, but has {neutrons} neutrons.",
+      "ion": "This is an ion of {name}. An ion is an atom that has a net electrical charge because its number of electrons does not equal its number of protons."
+    },
+    "ionCharge": "ION CHARGE",
+    "protonsElectrons": "({protons} Protons, {electrons} Electrons)",
+    "coreStability": "CORE STABILITY",
+    "stabilityIslandTitle": "Learn more about the Island of Stability",
+    "mostCommonIsotope": "MOST COMMON ISOTOPE",
+    "neutronsDetail": "({neutrons} Neutrons)",
+    "atomicNo": "ATOMIC NO.",
+    "atomicMass": "ATOMIC MASS",
+    "group": "GROUP",
+    "period": "PERIOD",
+    "eConfiguration": "E. CONFIGURATION",
+    "stateStp": "STATE (STP)",
+    "meltingPt": "MELTING PT.",
+    "boilingPt": "BOILING PT.",
+    "notApplicable": "N/A",
+    "stateGas": "gas",
+    "stateLiquid": "liquid",
+    "stateSolid": "solid",
+    "stabilityStable": "Stable",
+    "stabilityUnstable": "Unstable"
+  }
+}

@@ -1,7 +1,7 @@
 .githubLink {
   position: fixed;
   top: 1rem;
-  right: 1.25rem;
+  inset-inline-end: 1.25rem;
   z-index: 1001;
   color: #a0a0a0;
   opacity: 0.6;
@@ -19,6 +19,6 @@
 @media (max-width: 1279px) {
   .githubLink {
     top: 0.8rem;
-    right: 1rem;
+    inset-inline-end: 1rem;
   }
 }

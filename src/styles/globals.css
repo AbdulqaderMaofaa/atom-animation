@@ -1,3 +1,12 @@
+html[dir="rtl"] {
+  direction: rtl;
+}
+
+body.font-arabic {
+  font-family: var(--font-noto-arabic), var(--font-geist-sans), Arial, Helvetica,
+    sans-serif;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;

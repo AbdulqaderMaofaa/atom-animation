@@ -1,7 +1,7 @@
 .button {
   position: fixed;
   top: 24px;
-  right: 24px;
+  inset-inline-end: 24px;
   z-index: 1000;
   width: 40px;
   height: 40px;

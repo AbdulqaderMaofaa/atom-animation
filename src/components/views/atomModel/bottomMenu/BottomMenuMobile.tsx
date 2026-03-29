@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
+import { useTranslations } from "next-intl";
 import styles from "./BottomMenuMobile.module.css";
 import { useAppStore, deriveCurrentElement } from "../../../../store/appStore";
 import { elements } from "../../../../elementsData/elementsData";
@@ -10,11 +11,13 @@ import { ChevronUpIcon } from "../../../../assets/icons/ChevronUpIcon";
 import { ElementSelect } from "./elementSelect/ElementSelect";
 import { ParticleControl } from "./particleControl/ParticleControl";
 import { CONFIG } from "@/components/views/atomModel/AtomModel";
-import { usePathname } from "next/navigation";
+import { usePathname } from "@/i18n/navigation";
 
 const PARTICLE_LIMIT = 300;
 
 export const BottomMenuMobile = () => {
+  const t = useTranslations("BottomMenuMobile");
+  const tParticles = useTranslations("ParticleNames");
   const [isExpanded, setIsExpanded] = useState(false);
   const element = useAppStore(deriveCurrentElement);
   const {
@@ -85,7 +88,7 @@ export const BottomMenuMobile = () => {
           className={styles.toggleButton}
           onClick={handleToggleExpand}
           aria-expanded={isExpanded}
-          aria-label={isExpanded ? "Collapse menu" : "Expand menu"}
+          aria-label={isExpanded ? t("collapseMenu") : t("expandMenu")}
         >
           <ChevronUpIcon />
         </button>
@@ -101,7 +104,7 @@ export const BottomMenuMobile = () => {
       <div className={styles.content}>
         <div className={styles.particleControls}>
           <ParticleControl
-            name="Protons"
+            name={tParticles("protons")}
             count={bottomMenuProtons}
             color={CONFIG.protonColor}
             max={PARTICLE_LIMIT}
@@ -110,7 +113,7 @@ export const BottomMenuMobile = () => {
             }
           />
           <ParticleControl
-            name="Neutrons"
+            name={tParticles("neutrons")}
             count={bottomMenuNeutrons}
             color={CONFIG.neutronColor}
             max={PARTICLE_LIMIT}
@@ -119,7 +122,7 @@ export const BottomMenuMobile = () => {
             }
           />
           <ParticleControl
-            name="Electrons"
+            name={tParticles("electrons")}
             count={bottomMenuElectrons}
             color={CONFIG.electronColor}
             max={PARTICLE_LIMIT}
@@ -131,7 +134,7 @@ export const BottomMenuMobile = () => {
 
         <div className={styles.controlsRow}>
           <div className={styles.controlGroup}>
-            <label htmlFor="speedMobile">Speed:</label>
+            <label htmlFor="speedMobile">{t("speed")}</label>
             <input
               id="speedMobile"
               type="range"
@@ -146,16 +149,16 @@ export const BottomMenuMobile = () => {
             <button
               className={styles.actionButton}
               onClick={triggerAtomModelShake}
-              title="Shake Atom"
-              aria-label="Shake Atom"
+              title={t("shakeTitle")}
+              aria-label={t("shakeAria")}
             >
               <ShakeIcon />
             </button>
             <button
               className={styles.actionButton}
               onClick={handleRefreshClick}
-              title="Reset View"
-              aria-label="Reset View"
+              title={t("resetTitle")}
+              aria-label={t("resetAria")}
             >
               <RefreshIcon size={18} />
             </button>
