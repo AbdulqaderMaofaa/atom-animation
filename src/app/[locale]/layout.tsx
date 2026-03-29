@@ -61,7 +61,7 @@ export default async function LocaleLayout({ children, params }: Props) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${
           isRtl ? notoSansArabic.variable : ""
-        } ${isRtl ? "font-arabic" : ""}`}
+        } ${isRtl ? "font-arabic layout-ltr-shell" : ""}`}
       >
         <NextIntlClientProvider messages={messages}>
           <Layout>{children}</Layout>

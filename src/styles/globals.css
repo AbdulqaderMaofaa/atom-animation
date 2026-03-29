@@ -7,6 +7,11 @@ body.font-arabic {
     sans-serif;
 }
 
+/* Keep flex/grid order and centering identical to English; Arabic text still bidi-renders. */
+body.layout-ltr-shell {
+  direction: ltr;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;

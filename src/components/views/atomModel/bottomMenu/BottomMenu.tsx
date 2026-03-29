@@ -112,7 +112,7 @@ export const BottomMenu = () => {
             setSelectedElement={handleElementSelection}
           />
           <div className={styles.controlGroup} id="speed-control-group">
-            <label htmlFor="speed">Speed:</label>
+            <label htmlFor="speed">{t("speed")}</label>
             <input
               id="speed"
               type="range"

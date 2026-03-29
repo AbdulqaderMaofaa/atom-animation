@@ -1,7 +1,8 @@
 .bottomMenu {
   position: absolute;
   bottom: 2rem;
-  inset-inline-start: 50%;
+  left: 50%;
+  right: auto;
   transform: translateX(-50%);
   z-index: 2;
   display: flex;

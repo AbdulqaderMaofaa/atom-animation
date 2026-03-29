@@ -25,7 +25,8 @@
   align-items: baseline;
   gap: 0.5rem;
   position: absolute;
-  inset-inline-start: 50%;
+  left: 50%;
+  right: auto;
   transform: translateX(-50%);
   cursor: pointer;
   padding: 0.5rem;

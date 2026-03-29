@@ -208,7 +208,12 @@ export const ElementModalMobile = ({
       </div>
       <div className={styles.contentWrapper}>
         <div className={styles.content}>
-          <p className={styles.description}>{getDescription()}</p>
+          <p
+            className={styles.description}
+            dir={locale === "ar" ? "rtl" : undefined}
+          >
+            {getDescription()}
+          </p>
           {element.charge !== 0 &&
             element.protons > 0 &&
             element.protons <= 118 && (
